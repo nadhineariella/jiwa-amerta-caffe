@@ -13,11 +13,12 @@ return new class extends Migration
     {
         Schema::create('pembayaran', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('reservasi_id')->constrained('reservasi')->cascadeOnDelete()->unique();
-            $table->enum('metode', ['transfer', 'e-wallet']);
-            $table->integer('jumlah');
-            $table->string('bukti_transfer');
-            $table->enum('status', ['pending', 'sukses', 'gagal'])->default('pending');
+            $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();
+            $table->integer('total');
+            $table->integer('diskon')->default(0);
+            $table->integer('final_total');
+            $table->enum('status', ['pending', 'paid', 'failed'])->default('pending');
+            $table->string('metode')->default('transfer');
             $table->timestamps();
         });
     }

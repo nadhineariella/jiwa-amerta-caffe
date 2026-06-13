@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('reservasi', function (Blueprint $table) {
             $table->id();
-            $table->string('nama');
-            $table->string('no_hp');
+            $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();
             $table->date('tanggal');
             $table->time('jam');
             $table->integer('jumlah_orang');
-            $table->integer('dp');
+            $table->integer('dp')->default(0);
+            $table->text('catatan')->nullable();
             $table->enum('status', ['pending', 'confirmed', 'canceled'])->default('pending');
             $table->timestamps();
         });

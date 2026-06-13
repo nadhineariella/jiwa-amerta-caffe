@@ -13,11 +13,8 @@ return new class extends Migration
     {
         Schema::create('langganan', function (Blueprint $table) {
             $table->id();
-            $table->string('nama');
-            $table->string('no_hp');
-            $table->enum('paket', ['mingguan', 'bulanan']);
-            $table->string('jenis_kopi');
-            $table->text('alamat')->nullable();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->enum('paket', ['mingguan', 'bulanan'])->default('bulanan');
             $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
             $table->timestamps();
         });
